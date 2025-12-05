@@ -1,0 +1,30 @@
+services:
+  client-frontend:
+    container_name: 2eu2-client
+    image: client-front:v1.0.1
+    build:
+      context: ./client
+      args:
+        API_URL: http://localhost:8086/api/saludo/saludar
+    ports:
+      - "80:80"
+    networks:
+      - 2exu2-divl-net
+
+  operations-backend:
+    container_name: 2eu2-operations
+    image: operations-back:v1.0.1
+    build:
+      context: ./server
+    environment:
+      SERVER_PORT: 8080
+    ports:
+      - "8086:8080"
+    networks:
+      - 2exu2-divl-net
+    depends_on:
+      - client-frontend
+
+networks:
+  2exu2-divl-net:
+    external: true
